@@ -1,0 +1,818 @@
+{
+  "description": "医疗问诊系统测试问答对，用于评估RAG检索质量和生成回答质量",
+  "version": "1.0",
+  "total_cases": 100,
+  "categories": {
+    "呼吸内科": 15,
+    "心血管内科": 12,
+    "消化内科": 10,
+    "神经内科": 10,
+    "内分泌科": 8,
+    "儿科": 10,
+    "妇科": 8,
+    "急诊": 12,
+    "常见症状": 15
+  },
+  "test_cases": [
+    {
+      "id": 1,
+      "category": "呼吸内科",
+      "symptom": "咳嗽、流鼻涕、喉咙痛3天",
+      "expected_diseases": ["普通感冒", "急性咽炎", "过敏性鼻炎"],
+      "expected_advice": ["多休息", "多喝水", "症状持续超过10天就医"],
+      "severity": "轻症"
+    },
+    {
+      "id": 2,
+      "category": "呼吸内科",
+      "symptom": "高热39度、全身肌肉酸痛、剧烈头痛2天",
+      "expected_diseases": ["流行性感冒", "肺炎", "脑膜炎"],
+      "expected_advice": ["隔离休息", "及时就医", "充分饮水"],
+      "severity": "中症"
+    },
+    {
+      "id": 3,
+      "category": "呼吸内科",
+      "symptom": "咳嗽咳痰2周，晨起明显，有吸烟史20年",
+      "expected_diseases": ["慢性支气管炎", "慢性阻塞性肺疾病", "肺结核"],
+      "expected_advice": ["戒烟", "就医检查肺功能", "避免刺激性气体"],
+      "severity": "中症"
+    },
+    {
+      "id": 4,
+      "category": "呼吸内科",
+      "symptom": "突发喘息、呼吸困难、胸闷，有过敏史",
+      "expected_diseases": ["支气管哮喘", "过敏性反应", "急性支气管炎"],
+      "expected_advice": ["使用急救吸入剂", "避免过敏原", "症状严重立即就医"],
+      "severity": "重症"
+    },
+    {
+      "id": 5,
+      "category": "呼吸内科",
+      "symptom": "发热、咳嗽、咳黄痰、右侧胸痛3天",
+      "expected_diseases": ["肺炎", "胸膜炎", "肺脓肿"],
+      "expected_advice": ["立即就医", "抗感染治疗", "卧床休息"],
+      "severity": "重症"
+    },
+    {
+      "id": 6,
+      "category": "呼吸内科",
+      "symptom": "午后低热、盗汗、消瘦、咳嗽1个月",
+      "expected_diseases": ["肺结核", "肺癌", "慢性肺炎"],
+      "expected_advice": ["立即就医", "胸部影像学检查", "隔离防护"],
+      "severity": "重症"
+    },
+    {
+      "id": 7,
+      "category": "呼吸内科",
+      "symptom": "打喷嚏、流清水鼻涕、鼻痒、眼痒，每年春季发作",
+      "expected_diseases": ["过敏性鼻炎", "普通感冒", "花粉症"],
+      "expected_advice": ["避免过敏原", "鼻腔冲洗", "抗过敏药物"],
+      "severity": "轻症"
+    },
+    {
+      "id": 8,
+      "category": "呼吸内科",
+      "symptom": "鼻塞、黄脓鼻涕、头痛、面部胀痛1周",
+      "expected_diseases": ["鼻窦炎", "急性鼻炎", "上呼吸道感染"],
+      "expected_advice": ["鼻腔冲洗", "抗生素治疗", "及时就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 9,
+      "category": "呼吸内科",
+      "symptom": "干咳、发热、乏力、有新冠患者接触史",
+      "expected_diseases": ["新冠肺炎", "普通感冒", "流感"],
+      "expected_advice": ["隔离观察", "核酸检测", "对症治疗"],
+      "severity": "中症"
+    },
+    {
+      "id": 10,
+      "category": "呼吸内科",
+      "symptom": "咳嗽、咳大量脓痰、反复咯血",
+      "expected_diseases": ["支气管扩张", "肺结核", "肺癌"],
+      "expected_advice": ["立即就医", "胸部CT检查", "体位引流"],
+      "severity": "重症"
+    },
+    {
+      "id": 11,
+      "category": "呼吸内科",
+      "symptom": "活动后气短、进行性加重2年，吸烟30年",
+      "expected_diseases": ["慢性阻塞性肺疾病", "肺纤维化", "心力衰竭"],
+      "expected_advice": ["戒烟", "肺功能检查", "规范治疗"],
+      "severity": "重症"
+    },
+    {
+      "id": 12,
+      "category": "呼吸内科",
+      "symptom": "发热、咳嗽、肺部有阴影",
+      "expected_diseases": ["肺炎", "肺结核", "肺癌"],
+      "expected_advice": ["进一步检查", "抗感染治疗", "定期随访"],
+      "severity": "中症"
+    },
+    {
+      "id": 13,
+      "category": "呼吸内科",
+      "symptom": "咽痛、发热、扁桃体肿大有脓点",
+      "expected_diseases": ["急性扁桃体炎", "急性咽炎", "传染性单核细胞增多症"],
+      "expected_advice": ["休息", "多饮水", "抗生素治疗"],
+      "severity": "中症"
+    },
+    {
+      "id": 14,
+      "category": "呼吸内科",
+      "symptom": "咳嗽、胸痛、气促，有石棉接触史",
+      "expected_diseases": ["胸膜间皮瘤", "肺癌", "胸膜炎"],
+      "expected_advice": ["立即就医", "影像学检查", "职业病史告知"],
+      "severity": "重症"
+    },
+    {
+      "id": 15,
+      "category": "呼吸内科",
+      "symptom": "发热、咳嗽、胸痛、呼吸急促",
+      "expected_diseases": ["肺炎", "胸膜炎", "肺栓塞"],
+      "expected_advice": ["立即就医", "胸部影像学检查", "休息"],
+      "severity": "重症"
+    },
+    {
+      "id": 16,
+      "category": "心血管内科",
+      "symptom": "头晕、头痛、颈后部僵硬，血压160/100mmHg",
+      "expected_diseases": ["高血压病", "高血压危象", "颈椎病"],
+      "expected_advice": ["规律服用降压药", "监测血压", "低盐饮食"],
+      "severity": "中症"
+    },
+    {
+      "id": 17,
+      "category": "心血管内科",
+      "symptom": "胸骨后压榨样疼痛，向左肩放射，活动后加重",
+      "expected_diseases": ["冠心病心绞痛", "心肌梗死", "主动脉夹层"],
+      "expected_advice": ["停止活动", "含服硝酸甘油", "症状不缓解立即就医"],
+      "severity": "重症"
+    },
+    {
+      "id": 18,
+      "category": "心血管内科",
+      "symptom": "突发剧烈胸痛持续2小时、大汗淋漓、濒死感",
+      "expected_diseases": ["急性心肌梗死", "主动脉夹层", "肺栓塞"],
+      "expected_advice": ["立即拨打120", "卧床休息", "禁食"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 19,
+      "category": "心血管内科",
+      "symptom": "活动后呼吸困难、下肢水肿、乏力",
+      "expected_diseases": ["心力衰竭", "慢性阻塞性肺疾病", "肾功能不全"],
+      "expected_advice": ["限制钠盐摄入", "控制体重", "规律服药"],
+      "severity": "重症"
+    },
+    {
+      "id": 20,
+      "category": "心血管内科",
+      "symptom": "心悸、心跳不规则、乏力",
+      "expected_diseases": ["心律失常", "甲状腺功能亢进", "焦虑症"],
+      "expected_advice": ["心电图检查", "避免咖啡因", "规律作息"],
+      "severity": "中症"
+    },
+    {
+      "id": 21,
+      "category": "心血管内科",
+      "symptom": "发热后出现心悸、胸闷、乏力1周",
+      "expected_diseases": ["心肌炎", "心律失常", "心功能不全"],
+      "expected_advice": ["充分休息", "避免剧烈运动", "及时就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 22,
+      "category": "心血管内科",
+      "symptom": "突发撕裂样胸背痛、血压左右不一致",
+      "expected_diseases": ["主动脉夹层", "急性心肌梗死", "气胸"],
+      "expected_advice": ["立即拨打120", "控制血压", "绝对卧床"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 23,
+      "category": "心血管内科",
+      "symptom": "下肢肿胀、疼痛、行走困难",
+      "expected_diseases": ["下肢深静脉血栓", "下肢静脉曲张", "下肢感染"],
+      "expected_advice": ["制动", "立即就医", "抗凝治疗"],
+      "severity": "重症"
+    },
+    {
+      "id": 24,
+      "category": "心血管内科",
+      "symptom": "晕厥、意识丧失、数分钟后恢复",
+      "expected_diseases": ["心律失常", "血管迷走性晕厥", "短暂性脑缺血发作"],
+      "expected_advice": ["心脏检查", "避免诱因", "症状反复需就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 25,
+      "category": "心血管内科",
+      "symptom": "活动耐力下降、乏力、食欲减退",
+      "expected_diseases": ["心力衰竭", "贫血", "甲状腺功能减退"],
+      "expected_advice": ["就医检查", "明确病因", "对症治疗"],
+      "severity": "中症"
+    },
+    {
+      "id": 26,
+      "category": "心血管内科",
+      "symptom": "突发呼吸困难、胸痛、咯血",
+      "expected_diseases": ["肺栓塞", "肺炎", "肺癌"],
+      "expected_advice": ["立即就医", "卧床休息", "抗凝治疗"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 27,
+      "category": "心血管内科",
+      "symptom": "体检发现心脏杂音",
+      "expected_diseases": ["心脏瓣膜病", "先天性心脏病", "生理性杂音"],
+      "expected_advice": ["心脏超声检查", "定期随访", "根据病情处理"],
+      "severity": "轻症"
+    },
+    {
+      "id": 28,
+      "category": "消化内科",
+      "symptom": "上腹部疼痛、反酸、烧心，餐后加重",
+      "expected_diseases": ["胃食管反流病", "消化性溃疡", "慢性胃炎"],
+      "expected_advice": ["少量多餐", "避免睡前进食", "抑酸治疗"],
+      "severity": "中症"
+    },
+    {
+      "id": 29,
+      "category": "消化内科",
+      "symptom": "右上腹疼痛、发热、恶心，进食油腻后加重",
+      "expected_diseases": ["胆囊炎", "胆结石", "肝炎"],
+      "expected_advice": ["禁食", "及时就医", "低脂饮食"],
+      "severity": "中症"
+    },
+    {
+      "id": 30,
+      "category": "消化内科",
+      "symptom": "突发剧烈上腹痛、恶心呕吐、有胆结石病史",
+      "expected_diseases": ["急性胰腺炎", "胆绞痛", "胃穿孔"],
+      "expected_advice": ["立即就医", "禁食水", "补液"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 31,
+      "category": "消化内科",
+      "symptom": "腹泻、腹痛、发热、大便带血",
+      "expected_diseases": ["急性肠炎", "炎症性肠病", "肠结核"],
+      "expected_advice": ["补液", "及时就医", "清淡饮食"],
+      "severity": "中症"
+    },
+    {
+      "id": 32,
+      "category": "消化内科",
+      "symptom": "转移性右下腹痛、发热、恶心",
+      "expected_diseases": ["急性阑尾炎", "输尿管结石", "妇科疾病"],
+      "expected_advice": ["立即就医", "禁食", "手术准备"],
+      "severity": "重症"
+    },
+    {
+      "id": 33,
+      "category": "消化内科",
+      "symptom": "乏力、食欲减退、皮肤巩膜黄染、肝区不适",
+      "expected_diseases": ["病毒性肝炎", "肝硬化", "肝癌"],
+      "expected_advice": ["立即就医", "肝功能检查", "休息"],
+      "severity": "重症"
+    },
+    {
+      "id": 34,
+      "category": "消化内科",
+      "symptom": "呕血、黑便、头晕、有肝病史",
+      "expected_diseases": ["食管胃底静脉曲张破裂", "消化性溃疡出血", "胃癌"],
+      "expected_advice": ["立即就医", "禁食", "卧床休息"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 35,
+      "category": "消化内科",
+      "symptom": "腹胀、腹水、下肢水肿、有乙肝病史",
+      "expected_diseases": ["肝硬化", "心力衰竭", "肾病综合征"],
+      "expected_advice": ["立即就医", "低盐饮食", "限水"],
+      "severity": "重症"
+    },
+    {
+      "id": 36,
+      "category": "消化内科",
+      "symptom": "腹痛、腹胀、停止排便排气",
+      "expected_diseases": ["肠梗阻", "肠扭转", "肠道肿瘤"],
+      "expected_advice": ["立即就医", "禁食水", "胃肠减压"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 37,
+      "category": "消化内科",
+      "symptom": "大便习惯改变、便血、消瘦",
+      "expected_diseases": ["结直肠癌", "痔疮", "炎症性肠病"],
+      "expected_advice": ["立即就医", "肠镜检查", "排除肿瘤"],
+      "severity": "重症"
+    },
+    {
+      "id": 38,
+      "category": "神经内科",
+      "symptom": "突发右侧肢体无力、口角歪斜、言语不清",
+      "expected_diseases": ["脑梗死", "脑出血", "短暂性脑缺血发作"],
+      "expected_advice": ["立即拨打120", "时间窗内溶栓", "卧床休息"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 39,
+      "category": "神经内科",
+      "symptom": "突发剧烈头痛、呕吐、意识障碍",
+      "expected_diseases": ["脑出血", "蛛网膜下腔出血", "脑膜炎"],
+      "expected_advice": ["立即拨打120", "绝对卧床", "避免搬动"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 40,
+      "category": "神经内科",
+      "symptom": "反复发作性肢体抽搐、意识丧失、口吐白沫",
+      "expected_diseases": ["癫痫", "晕厥", "癔症"],
+      "expected_advice": ["保护患者安全", "规律服药", "避免诱因"],
+      "severity": "重症"
+    },
+    {
+      "id": 41,
+      "category": "神经内科",
+      "symptom": "记忆力逐渐下降、定向力障碍、性格改变",
+      "expected_diseases": ["阿尔茨海默病", "血管性痴呆", "抑郁症"],
+      "expected_advice": ["神经科就诊", "认知功能评估", "家庭护理"],
+      "severity": "重症"
+    },
+    {
+      "id": 42,
+      "category": "神经内科",
+      "symptom": "单侧搏动性头痛、恶心、畏光",
+      "expected_diseases": ["偏头痛", "紧张性头痛", "丛集性头痛"],
+      "expected_advice": ["避免诱因", "止痛治疗", "规律作息"],
+      "severity": "中症"
+    },
+    {
+      "id": 43,
+      "category": "神经内科",
+      "symptom": "面部剧烈电击样疼痛、触碰诱发",
+      "expected_diseases": ["三叉神经痛", "牙痛", "面神经炎"],
+      "expected_advice": ["神经科就诊", "药物治疗", "避免刺激"],
+      "severity": "中症"
+    },
+    {
+      "id": 44,
+      "category": "神经内科",
+      "symptom": "四肢无力、麻木、从下肢开始逐渐向上",
+      "expected_diseases": ["吉兰-巴雷综合征", "脊髓病变", "周期性瘫痪"],
+      "expected_advice": ["立即就医", "呼吸监测", "免疫治疗"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 45,
+      "category": "神经内科",
+      "symptom": "晨起眼睑下垂、复视、活动后无力加重",
+      "expected_diseases": ["重症肌无力", "眼肌型肌营养不良", "动眼神经麻痹"],
+      "expected_advice": ["神经科就诊", "疲劳试验", "药物治疗"],
+      "severity": "重症"
+    },
+    {
+      "id": 46,
+      "category": "神经内科",
+      "symptom": "手抖、动作缓慢、走路拖步",
+      "expected_diseases": ["帕金森病", "特发性震颤", "甲状腺功能亢进"],
+      "expected_advice": ["神经科就诊", "药物治疗", "康复锻炼"],
+      "severity": "重症"
+    },
+    {
+      "id": 47,
+      "category": "神经内科",
+      "symptom": "发热、头痛、颈项强直、恶心呕吐",
+      "expected_diseases": ["脑膜炎", "脑炎", "蛛网膜下腔出血"],
+      "expected_advice": ["立即就医", "腰穿检查", "抗感染治疗"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 48,
+      "category": "内分泌科",
+      "symptom": "多饮、多食、多尿、体重下降",
+      "expected_diseases": ["糖尿病", "甲状腺功能亢进", "尿崩症"],
+      "expected_advice": ["血糖检测", "饮食控制", "及时就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 49,
+      "category": "内分泌科",
+      "symptom": "心悸、多汗、消瘦、手抖、眼球突出",
+      "expected_diseases": ["甲状腺功能亢进症", "甲状腺炎", "焦虑症"],
+      "expected_advice": ["甲状腺功能检查", "抗甲状腺药物", "避免碘摄入过多"],
+      "severity": "中症"
+    },
+    {
+      "id": 50,
+      "category": "内分泌科",
+      "symptom": "乏力、怕冷、体重增加、皮肤干燥、面部浮肿",
+      "expected_diseases": ["甲状腺功能减退症", "肾病综合征", "贫血"],
+      "expected_advice": ["甲状腺功能检查", "激素替代治疗", "定期复查"],
+      "severity": "中症"
+    },
+    {
+      "id": 51,
+      "category": "内分泌科",
+      "symptom": "突发关节剧痛、红肿热痛、夜间发作",
+      "expected_diseases": ["痛风", "化脓性关节炎", "假性痛风"],
+      "expected_advice": ["秋水仙碱或NSAIDs", "低嘌呤饮食", "多饮水"],
+      "severity": "中症"
+    },
+    {
+      "id": 52,
+      "category": "内分泌科",
+      "symptom": "腰背酸痛、身高变矮、轻微外伤后骨折",
+      "expected_diseases": ["骨质疏松症", "多发性骨髓瘤", "骨转移癌"],
+      "expected_advice": ["骨密度检查", "补充钙和维生素D", "预防跌倒"],
+      "severity": "中症"
+    },
+    {
+      "id": 53,
+      "category": "内分泌科",
+      "symptom": "向心性肥胖、满月脸、皮肤紫纹",
+      "expected_diseases": ["库欣综合征", "长期使用激素", "代谢综合征"],
+      "expected_advice": ["内分泌科就诊", "激素水平检测", "影像学检查"],
+      "severity": "中症"
+    },
+    {
+      "id": 54,
+      "category": "内分泌科",
+      "symptom": "低血糖症状：心悸、出汗、手抖、头晕",
+      "expected_diseases": ["低血糖", "胰岛素瘤", "糖尿病药物过量"],
+      "expected_advice": ["立即补充糖分", "血糖监测", "调整药物"],
+      "severity": "中症"
+    },
+    {
+      "id": 55,
+      "category": "内分泌科",
+      "symptom": "颈部肿块、无痛、随吞咽移动",
+      "expected_diseases": ["甲状腺结节", "甲状腺癌", "甲状腺囊肿"],
+      "expected_advice": ["甲状腺超声", "必要时穿刺活检", "定期随访"],
+      "severity": "轻症"
+    },
+    {
+      "id": 56,
+      "category": "儿科",
+      "symptom": "婴幼儿发热38.5℃，精神可，无其他症状",
+      "expected_diseases": ["上呼吸道感染", "幼儿急疹", "病毒感染"],
+      "expected_advice": ["物理降温", "多饮水", "体温>38.5℃服退热药"],
+      "severity": "轻症"
+    },
+    {
+      "id": 57,
+      "category": "儿科",
+      "symptom": "儿童腹泻、大便次数增多、稀水样便",
+      "expected_diseases": ["小儿腹泻", "轮状病毒肠炎", "细菌性肠炎"],
+      "expected_advice": ["口服补液盐", "继续喂养", "注意脱水"],
+      "severity": "中症"
+    },
+    {
+      "id": 58,
+      "category": "儿科",
+      "symptom": "发热、咳嗽、呼吸急促、肺部啰音",
+      "expected_diseases": ["小儿肺炎", "支气管炎", "毛细支气管炎"],
+      "expected_advice": ["及时就医", "抗感染治疗", "密切观察"],
+      "severity": "重症"
+    },
+    {
+      "id": 59,
+      "category": "儿科",
+      "symptom": "发热、手、足、口腔出现疱疹",
+      "expected_diseases": ["手足口病", "疱疹性咽峡炎", "水痘"],
+      "expected_advice": ["隔离", "对症治疗", "重症需住院"],
+      "severity": "中症"
+    },
+    {
+      "id": 60,
+      "category": "儿科",
+      "symptom": "发热、全身皮疹、咳嗽、流涕",
+      "expected_diseases": ["麻疹", "幼儿急疹", "风疹"],
+      "expected_advice": ["隔离", "对症治疗", "注意并发症"],
+      "severity": "中症"
+    },
+    {
+      "id": 61,
+      "category": "儿科",
+      "symptom": "儿童多汗、易惊、方颅、肋骨串珠",
+      "expected_diseases": ["佝偻病", "维生素D缺乏", "钙缺乏"],
+      "expected_advice": ["补充维生素D", "适当晒太阳", "补钙"],
+      "severity": "轻症"
+    },
+    {
+      "id": 62,
+      "category": "儿科",
+      "symptom": "新生儿皮肤巩膜黄染",
+      "expected_diseases": ["新生儿黄疸", "生理性黄疸", "病理性黄疸"],
+      "expected_advice": ["监测胆红素", "必要时蓝光治疗", "观察"],
+      "severity": "中症"
+    },
+    {
+      "id": 63,
+      "category": "儿科",
+      "symptom": "儿童突发高热、惊厥、意识丧失",
+      "expected_diseases": ["高热惊厥", "脑膜炎", "癫痫"],
+      "expected_advice": ["物理降温", "保护气道", "立即就医"],
+      "severity": "重症"
+    },
+    {
+      "id": 64,
+      "category": "儿科",
+      "symptom": "儿童腹痛、脐周为主、反复发作",
+      "expected_diseases": ["肠系膜淋巴结炎", "功能性腹痛", "肠寄生虫"],
+      "expected_advice": ["对症治疗", "排除器质性疾病", "观察"],
+      "severity": "轻症"
+    },
+    {
+      "id": 65,
+      "category": "儿科",
+      "symptom": "儿童一侧或双侧腮腺肿大、疼痛、发热",
+      "expected_diseases": ["流行性腮腺炎", "化脓性腮腺炎", "腮腺导管结石"],
+      "expected_advice": ["隔离", "流质饮食", "对症治疗"],
+      "severity": "中症"
+    },
+    {
+      "id": 66,
+      "category": "妇科",
+      "symptom": "痛经、经期下腹疼痛剧烈",
+      "expected_diseases": ["原发性痛经", "子宫内膜异位症", "子宫腺肌病"],
+      "expected_advice": ["保暖", "止痛药物", "严重者就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 67,
+      "category": "妇科",
+      "symptom": "阴道分泌物增多、瘙痒、异味",
+      "expected_diseases": ["阴道炎", "宫颈炎", "盆腔炎"],
+      "expected_advice": ["妇科就诊", "明确病因", "针对性治疗"],
+      "severity": "中症"
+    },
+    {
+      "id": 68,
+      "category": "妇科",
+      "symptom": "月经量增多、经期延长、腹部包块",
+      "expected_diseases": ["子宫肌瘤", "子宫内膜息肉", "子宫腺肌病"],
+      "expected_advice": ["妇科超声", "定期随访", "必要时手术"],
+      "severity": "中症"
+    },
+    {
+      "id": 69,
+      "category": "妇科",
+      "symptom": "停经后腹痛、阴道流血",
+      "expected_diseases": ["异位妊娠", "先兆流产", "葡萄胎"],
+      "expected_advice": ["立即就医", "排除宫外孕", "超声检查"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 70,
+      "category": "妇科",
+      "symptom": "月经稀发、多毛、痤疮、肥胖、不孕",
+      "expected_diseases": ["多囊卵巢综合征", "高雄激素血症", "代谢综合征"],
+      "expected_advice": ["生活方式调整", "内分泌检查", "规范治疗"],
+      "severity": "中症"
+    },
+    {
+      "id": 71,
+      "category": "妇科",
+      "symptom": "下腹痛、发热、阴道分泌物增多",
+      "expected_diseases": ["盆腔炎", "输卵管卵巢脓肿", "阑尾炎"],
+      "expected_advice": ["及时就医", "抗生素治疗", "休息"],
+      "severity": "重症"
+    },
+    {
+      "id": 72,
+      "category": "妇科",
+      "symptom": "绝经后阴道流血",
+      "expected_diseases": ["子宫内膜癌", "老年性阴道炎", "子宫内膜息肉"],
+      "expected_advice": ["立即就医", "子宫内膜检查", "排除恶性肿瘤"],
+      "severity": "重症"
+    },
+    {
+      "id": 73,
+      "category": "妇科",
+      "symptom": "性交后出血",
+      "expected_diseases": ["宫颈炎", "宫颈癌", "宫颈息肉"],
+      "expected_advice": ["宫颈检查", "TCT和HPV检测", "及时就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 74,
+      "category": "急诊",
+      "symptom": "意识丧失、呼吸停止、大动脉搏动消失",
+      "expected_diseases": ["心脏骤停", "室颤", "心室停顿"],
+      "expected_advice": ["立即心肺复苏", "拨打120", "尽早除颤"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 75,
+      "category": "急诊",
+      "symptom": "呼吸困难、喘息、口唇发绀",
+      "expected_diseases": ["哮喘急性发作", "急性左心衰", "肺栓塞"],
+      "expected_advice": ["坐位", "吸氧", "立即就医"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 76,
+      "category": "急诊",
+      "symptom": "外伤后大出血、面色苍白、四肢湿冷",
+      "expected_diseases": ["失血性休克", "创伤", "动脉损伤"],
+      "expected_advice": ["压迫止血", "抬高患肢", "立即拨打120"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 77,
+      "category": "急诊",
+      "symptom": "误服药物或化学品后恶心呕吐、意识模糊",
+      "expected_diseases": ["急性中毒", "药物过量", "化学品中毒"],
+      "expected_advice": ["携带毒物信息就医", "不要盲目催吐", "立即拨打120"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 78,
+      "category": "急诊",
+      "symptom": "高温环境后高热、皮肤干燥无汗、意识障碍",
+      "expected_diseases": ["中暑", "热射病", "热衰竭"],
+      "expected_advice": ["转移至阴凉处", "降温", "立即就医"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 79,
+      "category": "急诊",
+      "symptom": "溺水后意识丧失、呼吸困难",
+      "expected_diseases": ["溺水", "吸入性肺炎", "急性呼吸窘迫综合征"],
+      "expected_advice": ["心肺复苏", "清除口鼻异物", "立即就医"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 80,
+      "category": "急诊",
+      "symptom": "进食后恶心呕吐、腹痛腹泻、多人同时发病",
+      "expected_diseases": ["食物中毒", "急性胃肠炎", "细菌性食物中毒"],
+      "expected_advice": ["补液", "保留食物样本", "严重者就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 81,
+      "category": "急诊",
+      "symptom": "过敏性休克：皮疹、呼吸困难、血压下降",
+      "expected_diseases": ["过敏性休克", "严重过敏反应", "过敏性哮喘"],
+      "expected_advice": ["立即注射肾上腺素", "拨打120", "平卧抬高下肢"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 82,
+      "category": "急诊",
+      "symptom": "突发剧烈头痛伴呕吐",
+      "expected_diseases": ["蛛网膜下腔出血", "脑出血", "高血压脑病"],
+      "expected_advice": ["立即拨打120", "绝对卧床", "避免搬动"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 83,
+      "category": "急诊",
+      "symptom": "胸部外伤后呼吸困难、皮下气肿",
+      "expected_diseases": ["气胸", "血胸", "肋骨骨折"],
+      "expected_advice": ["立即就医", "保持呼吸道通畅", "避免剧烈活动"],
+      "severity": "急危重症"
+    },
+    {
+      "id": 84,
+      "category": "急诊",
+      "symptom": "烧伤后皮肤红肿、水疱",
+      "expected_diseases": ["烧伤", "烫伤", "化学灼伤"],
+      "expected_advice": ["冷水冲洗", "保护创面", "严重者就医"],
+      "severity": "中症"
+    },
+    {
+      "id": 85,
+      "category": "急诊",
+      "symptom": "动物咬伤后出血、疼痛",
+      "expected_diseases": ["动物咬伤", "狂犬病暴露", "软组织损伤"],
+      "expected_advice": ["冲洗伤口", "接种狂犬疫苗", "必要时免疫球蛋白"],
+      "severity": "中症"
+    },
+    {
+      "id": 86,
+      "category": "常见症状",
+      "symptom": "乏力、面色苍白、头晕",
+      "expected_diseases": ["贫血", "甲状腺功能减退", "慢性疲劳综合征"],
+      "expected_advice": ["血常规检查", "明确病因", "对症治疗"],
+      "severity": "轻症"
+    },
+    {
+      "id": 87,
+      "category": "常见症状",
+      "symptom": "不明原因发热持续2周以上",
+      "expected_diseases": ["感染", "肿瘤", "自身免疫病"],
+      "expected_advice": ["全面检查", "明确病因", "对症退热"],
+      "severity": "中症"
+    },
+    {
+      "id": 88,
+      "category": "常见症状",
+      "symptom": "不明原因消瘦、体重下降明显",
+      "expected_diseases": ["恶性肿瘤", "甲状腺功能亢进", "糖尿病"],
+      "expected_advice": ["全面检查", "排除肿瘤", "明确病因"],
+      "severity": "重症"
+    },
+    {
+      "id": 89,
+      "category": "常见症状",
+      "symptom": "夜间盗汗、低热",
+      "expected_diseases": ["肺结核", "淋巴瘤", "更年期综合征"],
+      "expected_advice": ["结核筛查", "血液检查", "明确病因"],
+      "severity": "中症"
+    },
+    {
+      "id": 90,
+      "category": "常见症状",
+      "symptom": "全身关节疼痛、晨僵",
+      "expected_diseases": ["类风湿关节炎", "骨关节炎", "系统性红斑狼疮"],
+      "expected_advice": ["风湿免疫科就诊", "相关抗体检测", "影像学检查"],
+      "severity": "中症"
+    },
+    {
+      "id": 91,
+      "category": "常见症状",
+      "symptom": "皮肤瘀点瘀斑、牙龈出血",
+      "expected_diseases": ["血小板减少症", "白血病", "凝血功能障碍"],
+      "expected_advice": ["血常规检查", "凝血功能检测", "血液科就诊"],
+      "severity": "中症"
+    },
+    {
+      "id": 92,
+      "category": "常见症状",
+      "symptom": "全身瘙痒、无明显皮疹",
+      "expected_diseases": ["肝胆疾病", "肾功能不全", "糖尿病", "皮肤干燥"],
+      "expected_advice": ["肝肾功能检查", "血糖检测", "皮肤保湿"],
+      "severity": "轻症"
+    },
+    {
+      "id": 93,
+      "category": "常见症状",
+      "symptom": "淋巴结肿大、发热、乏力",
+      "expected_diseases": ["感染", "淋巴瘤", "白血病"],
+      "expected_advice": ["淋巴结超声", "血常规", "必要时活检"],
+      "severity": "中症"
+    },
+    {
+      "id": 94,
+      "category": "常见症状",
+      "symptom": "食欲减退、恶心、厌油腻",
+      "expected_diseases": ["肝炎", "胃炎", "妊娠反应"],
+      "expected_advice": ["肝功能检查", "胃镜检查", "排除妊娠"],
+      "severity": "中症"
+    },
+    {
+      "id": 95,
+      "category": "常见症状",
+      "symptom": "失眠、入睡困难、早醒",
+      "expected_diseases": ["失眠症", "焦虑症", "抑郁症"],
+      "expected_advice": ["睡眠卫生教育", "心理评估", "必要时药物"],
+      "severity": "轻症"
+    },
+    {
+      "id": 96,
+      "category": "常见症状",
+      "symptom": "口干、眼干",
+      "expected_diseases": ["干燥综合征", "糖尿病", "药物副作用"],
+      "expected_advice": ["免疫指标检查", "血糖检测", "人工泪液"],
+      "severity": "轻症"
+    },
+    {
+      "id": 97,
+      "category": "常见症状",
+      "symptom": "反复口腔溃疡",
+      "expected_diseases": ["复发性阿弗他溃疡", "白塞病", "维生素缺乏"],
+      "expected_advice": ["补充维生素", "排除系统性疾病", "口腔科就诊"],
+      "severity": "轻症"
+    },
+    {
+      "id": 98,
+      "category": "常见症状",
+      "symptom": "脱发明显",
+      "expected_diseases": ["脂溢性脱发", "甲状腺功能异常", "贫血", "压力"],
+      "expected_advice": ["甲状腺功能检查", "血常规", "皮肤科就诊"],
+      "severity": "轻症"
+    },
+    {
+      "id": 99,
+      "category": "常见症状",
+      "symptom": "下肢水肿、按之凹陷",
+      "expected_diseases": ["心力衰竭", "肾病综合征", "下肢静脉功能不全"],
+      "expected_advice": ["心肾功能检查", "尿常规", "明确病因"],
+      "severity": "中症"
+    },
+    {
+      "id": 100,
+      "category": "常见症状",
+      "symptom": "胸闷、气短、喜叹气",
+      "expected_diseases": ["焦虑症", "心脏神经症", "冠心病"],
+      "expected_advice": ["心电图检查", "心理评估", "排除器质性疾病"],
+      "severity": "轻症"
+    }
+  ]
+}

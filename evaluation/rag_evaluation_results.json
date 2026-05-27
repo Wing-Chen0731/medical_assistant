@@ -1,0 +1,144 @@
+{
+  "overall": {
+    "top_1": {
+      "total_cases": 100,
+      "top_k": 1,
+      "hit_rate": 0.53,
+      "mrr": 0.53,
+      "ndcg": 0.53,
+      "recall": 0.21
+    },
+    "top_3": {
+      "total_cases": 100,
+      "top_k": 3,
+      "hit_rate": 0.77,
+      "mrr": 0.64,
+      "ndcg": 0.6696,
+      "recall": 0.3633
+    },
+    "top_5": {
+      "total_cases": 100,
+      "top_k": 5,
+      "hit_rate": 0.83,
+      "mrr": 0.654,
+      "ndcg": 0.6881,
+      "recall": 0.4058
+    },
+    "top_10": {
+      "total_cases": 100,
+      "top_k": 10,
+      "hit_rate": 0.85,
+      "mrr": 0.6571,
+      "ndcg": 0.6805,
+      "recall": 0.4717
+    }
+  },
+  "by_category": {
+    "呼吸内科": {
+      "total_cases": 15,
+      "top_k": 5,
+      "hit_rate": 0.8667,
+      "mrr": 0.6722,
+      "ndcg": 0.7089,
+      "recall": 0.4
+    },
+    "心血管内科": {
+      "total_cases": 12,
+      "top_k": 5,
+      "hit_rate": 0.75,
+      "mrr": 0.6167,
+      "ndcg": 0.622,
+      "recall": 0.4444
+    },
+    "消化内科": {
+      "total_cases": 10,
+      "top_k": 5,
+      "hit_rate": 0.9,
+      "mrr": 0.5667,
+      "ndcg": 0.6572,
+      "recall": 0.4333
+    },
+    "神经内科": {
+      "total_cases": 10,
+      "top_k": 5,
+      "hit_rate": 1.0,
+      "mrr": 0.8,
+      "ndcg": 0.8423,
+      "recall": 0.4667
+    },
+    "内分泌科": {
+      "total_cases": 8,
+      "top_k": 5,
+      "hit_rate": 0.75,
+      "mrr": 0.625,
+      "ndcg": 0.656,
+      "recall": 0.4167
+    },
+    "儿科": {
+      "total_cases": 10,
+      "top_k": 5,
+      "hit_rate": 0.8,
+      "mrr": 0.75,
+      "ndcg": 0.7539,
+      "recall": 0.4
+    },
+    "妇科": {
+      "total_cases": 8,
+      "top_k": 5,
+      "hit_rate": 0.875,
+      "mrr": 0.6875,
+      "ndcg": 0.714,
+      "recall": 0.375
+    },
+    "急诊": {
+      "total_cases": 12,
+      "top_k": 5,
+      "hit_rate": 0.9167,
+      "mrr": 0.75,
+      "ndcg": 0.7834,
+      "recall": 0.3056
+    },
+    "常见症状": {
+      "total_cases": 15,
+      "top_k": 5,
+      "hit_rate": 0.6667,
+      "mrr": 0.4833,
+      "ndcg": 0.5215,
+      "recall": 0.4167
+    }
+  },
+  "by_severity": {
+    "轻症": {
+      "total_cases": 14,
+      "top_k": 5,
+      "hit_rate": 0.5714,
+      "mrr": 0.3893,
+      "ndcg": 0.4251,
+      "recall": 0.3036
+    },
+    "中症": {
+      "total_cases": 43,
+      "top_k": 5,
+      "hit_rate": 0.8605,
+      "mrr": 0.7422,
+      "ndcg": 0.756,
+      "recall": 0.4574
+    },
+    "重症": {
+      "total_cases": 23,
+      "top_k": 5,
+      "hit_rate": 0.8696,
+      "mrr": 0.592,
+      "ndcg": 0.6543,
+      "recall": 0.3768
+    },
+    "急危重症": {
+      "total_cases": 20,
+      "top_k": 5,
+      "hit_rate": 0.9,
+      "mrr": 0.7208,
+      "ndcg": 0.7653,
+      "recall": 0.4
+    }
+  }
+}

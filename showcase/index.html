@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医疗问诊智能助手 - 项目展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+        
+        .header .tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            margin-top: -30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title .icon {
+            font-size: 1.2em;
+        }
+        
+        /* Architecture */
+        .architecture {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .arch-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .arch-layer {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .arch-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-width: 150px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .arch-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .arch-box.highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .arch-box .title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .arch-box .desc {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+        
+        .arch-arrow {
+            font-size: 2em;
+            color: #667eea;
+        }
+        
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Screenshots */
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .screenshot {
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .screenshot img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .screenshot .caption {
+            padding: 15px;
+            background: white;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        /* Highlights */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .highlight-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .highlight-item .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .highlight-item .label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .tech-item {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .tech-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .tech-item .tech-icon {
+            font-size: 1.5em;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 10px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .code-block .keyword { color: #569cd6; }
+        .code-block .string { color: #ce9178; }
+        .code-block .comment { color: #6a9955; }
+        .code-block .function { color: #dcdcaa; }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🏥 医疗问诊智能助手</h1>
+        <p class="subtitle">基于 LangGraph + RAG 的多Agent医疗问诊系统</p>
+        <div class="tags">
+            <span class="tag">🤖 Multi-Agent</span>
+            <span class="tag">🔍 RAG增强</span>
+            <span class="tag">🧠 Chain-of-Thought</span>
+            <span class="tag">💬 流式响应</span>
+            <span class="tag">🌐 Gradio Web</span>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            
+            <!-- Architecture -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">🏗️</span>
+                    系统架构
+                </h2>
+                <div class="architecture">
+                    <div class="arch-diagram">
+                        <div class="arch-layer">
+                            <div class="arch-box highlight">
+                                <div class="title">👤 用户界面层</div>
+                                <div class="desc">Gradio Web App</div>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓</div>
+                        <div class="arch-layer">
+                            <div class="arch-box">
+                                <div class="title">🔄 Agent编排层</div>
+                                <div class="desc">LangGraph StateGraph</div>
+                            </div>
+                            <div class="arch-box">
+                                <div class="title">🧠 推理引擎</div>
+                                <div class="desc">Qwen3-235B API</div>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓</div>
+                        <div class="arch-layer">
+                            <div class="arch-box">
+                                <div class="title">📥 信息采集Agent</div>
+                                <div class="desc">用户信息收集</div>
+                            </div>
+                            <div class="arch-box">
+                                <div class="title">🔬 症状分析Agent</div>
+                                <div class="desc">疾病可能性分析</div>
+                            </div>
+                            <div class="arch-box">
+                                <div class="title">💊 健康建议Agent</div>
+                                <div class="desc">护理饮食建议</div>
+                            </div>
+                            <div class="arch-box">
+                                <div class="title">📝 总结Agent</div>
+                                <div class="desc">问诊报告生成</div>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓</div>
+                        <div class="arch-layer">
+                            <div class="arch-box highlight">
+                                <div class="title">📚 RAG知识库</div>
+                                <div class="desc">FAISS + 中文Embedding</div>
+                            </div>
+                            <div class="arch-box">
+                                <div class="title">💾 向量存储</div>
+                                <div class="desc">100+ 疾病知识</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">✨</span>
+                    核心功能
+                </h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>🎯 智能症状分析</h3>
+                        <p>基于RAG增强的症状分析，结合医学知识库检索，提供疾病可能性分析和鉴别诊断建议。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🧠 思考过程透明</h3>
+                        <p>采用Chain-of-Thought推理，将模型的思考过程单独展示，让用户了解分析逻辑。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💊 健康建议生成</h3>
+                        <p>提供护理、饮食、休息等多维度健康建议，同时明确医疗免责声明。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⏳ 实时加载反馈</h3>
+                        <p>流式响应配合多阶段加载提示，让用户清楚了解处理进度。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📚 知识库检索</h3>
+                        <p>使用中文语义向量模型，实现精准的医学知识检索，支持100+种常见疾病。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🖥️ 友好Web界面</h3>
+                        <p>基于Gradio构建的直观Web界面，支持完整问诊、快速咨询、知识查询多种模式。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Screenshots -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">📸</span>
+                    功能截图
+                </h2>
+                <div class="screenshots">
+                    <div class="screenshot">
+                        <img src="assets/screenshot_main.png" alt="主界面" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%23667eea%22 width=%22400%22 height=%22300%22/><text fill=%22white%22 x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22>主界面截图</text></svg>'">
+                        <div class="caption">📝 完整问诊界面</div>
+                    </div>
+                    <div class="screenshot">
+                        <img src="assets/screenshot_analysis.png" alt="分析结果" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%23764ba2%22 width=%22400%22 height=%22300%22/><text fill=%22white%22 x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22>分析结果截图</text></svg>'">
+                        <div class="caption">🔬 症状分析结果（含思考过程）</div>
+                    </div>
+                    <div class="screenshot">
+                        <img src="assets/screenshot_kb.png" alt="知识库" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%232d3436%22 width=%22400%22 height=%22300%22/><text fill=%22white%22 x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22>知识库截图</text></svg>'">
+                        <div class="caption">📚 医学知识库查询</div>
+                    </div>
+                    <div class="screenshot">
+                        <img src="assets/screenshot_benchmark.png" alt="Benchmark报告" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%232d3436%22 width=%22400%22 height=%22300%22/><text fill=%22white%22 x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22>Benchmark报告</text></svg>'">
+                        <div class="caption">📊 RAG检索评估报告</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Highlights -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">🏆</span>
+                    技术亮点
+                </h2>
+                <div class="highlights">
+                    <div class="highlight-item">
+                        <div class="number">4</div>
+                        <div class="label">协作Agent</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="number">100+</div>
+                        <div class="label">疾病知识库</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="number">17</div>
+                        <div class="label">医学科室覆盖</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="number">4096</div>
+                        <div class="label">Token输出上限</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tech Stack -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">🛠️</span>
+                    技术栈
+                </h2>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <span class="tech-icon">🦜</span>
+                        <span>LangChain</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">📊</span>
+                        <span>LangGraph</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🔍</span>
+                        <span>FAISS</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🤗</span>
+                        <span>HuggingFace</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🎨</span>
+                        <span>Gradio</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🐍</span>
+                        <span>Python</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🧠</span>
+                        <span>Qwen3-235B</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Code Example -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">💻</span>
+                    核心代码示例
+                </h2>
+                <div class="code-block">
+<span class="comment"># 多Agent协作流程定义</span>
+<span class="keyword">from</span> langgraph.graph <span class="keyword">import</span> StateGraph, END, START
+
+<span class="keyword">def</span> <span class="function">build_medical_graph</span>():
+    graph = StateGraph(MedicalInquiryState)
+    
+    <span class="comment"># 添加4个专业Agent</span>
+    graph.add_node(<span class="string">"user_info_collector"</span>, user_info_collector)
+    graph.add_node(<span class="string">"symptom_analyzer"</span>, symptom_analyzer)
+    graph.add_node(<span class="string">"health_adviser"</span>, health_adviser)
+    graph.add_node(<span class="string">"inquiry_summarizer"</span>, inquiry_summarizer)
+    
+    <span class="comment"># 定义智能流转</span>
+    graph.add_edge(START, <span class="string">"user_info_collector"</span>)
+    graph.add_conditional_edges(<span class="string">"user_info_collector"</span>, should_supplement_info)
+    graph.add_edge(<span class="string">"symptom_analyzer"</span>, <span class="string">"health_adviser"</span>)
+    graph.add_edge(<span class="string">"health_adviser"</span>, <span class="string">"inquiry_summarizer"</span>)
+    graph.add_edge(<span class="string">"inquiry_summarizer"</span>, END)
+    
+    <span class="keyword">return</span> graph.compile()
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>🏥 医疗问诊智能助手 | 基于 LangGraph + RAG 技术构建</p>
+        <p>⚠️ 本系统仅供参考，不替代执业医师诊断</p>
+    </div>
+</body>
+</html>
